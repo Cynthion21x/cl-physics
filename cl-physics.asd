@@ -6,4 +6,7 @@
   :serial t
   :pathname "src/"
   :components ((:file "package")
+	       (:file "util")
+	       (:file "units")
+	       (:file "tables")
 	       (:file "main")))
