@@ -1,8 +1,19 @@
 (in-package :cl-physics)
 
-(defconstant +units+ '(:m :s :kg :A :K :mol :cd))
+(defmacro defconstant* (name value &optional doc)
+  `(defconstant ,name
+     (if (boundp ',name)
+         (let ((current (symbol-value ',name))
+               (new ,value))
+           (if (equalp current new)
+               current
+               new))
+         ,value)
+     ,@(when doc (list doc))))
 
-(defconstant +unit-names+
+(defconstant* +units+ '(:m :s :kg :A :K :mol :cd))
+
+(defconstant* +unit-names+
   '((:a . "A")
     (:kg . "kg")
     (:m . "m")
@@ -14,31 +25,21 @@
 ;; unit-atom: (base . exponent)
 ;; unit (unit-atom . unit-atom ...)
 
-(defmacro define-unit-sorter ()
-  `(progn
-     (defun unit-rank (unit)
-       (case unit
-         ,@(loop for unit in +units+
-                 for i from 0
-                 collect `(,unit ,i))
-         (t (error "Unknown unit: ~S" unit))))
+(defun unit-rank (unit)
+  (let ((pos (position unit +units+)))
+    (if pos
+        pos
+        (error "Unknown unit: ~S" unit))))
 
-     (defun unit-sort (units)
-       (stable-sort
-        (copy-list units)
-        #'<
-        :key #'(lambda (x) (unit-rank (car x)))))))
+(defun unit-sort (units)
+  (stable-sort
+   (copy-list units)
+   #'<
+   :key #'(lambda (x) (unit-rank (car x)))))
 
-(defmacro define-unit-parser ()
-  `(defun parse-unit-atom (str)
-     (cond
-       ,@(loop for unit in +units+
-               collect `((string-equal str ,(symbol-name unit))
-                         ,unit))
-       (t (error "Unknown unit: ~A" str)))))
-
-(define-unit-parser)
-(define-unit-sorter)
+(defun parse-unit-atom (str)
+  (or (find str +units+ :key #'symbol-name :test #'string-equal)
+      (error "Unknown unit: ~A" str)))
 
 (defun parse-unit (str)
   (mapcar (lambda (x)
@@ -46,7 +47,7 @@
 	      (if (second p)
 		  (cons (parse-unit-atom (car p)) (parse-integer (second p)))
 		  (cons (parse-unit-atom (first p)) 1))))
-	   (seperate-char str #\Space)))
+	  (seperate-char str #\Space)))
 
 (defun power-unit (unit pow)
   (mapcar (lambda (x)

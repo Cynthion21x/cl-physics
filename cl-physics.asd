@@ -9,4 +9,13 @@
 	       (:file "util")
 	       (:file "units")
 	       (:file "tables")
+	       (:file "render")
 	       (:file "main")))
+
+(asdf:defsystem
+ "cl-physics-test"
+ :description "Unit tests"
+ :depends-on ("cl-physics")
+ :serial t
+ :pathname "t/"
+ :components((:file "main")))
