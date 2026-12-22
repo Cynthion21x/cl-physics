@@ -11,7 +11,7 @@
      (merge-uncertainty "Current" "Current Error")
      (merge-uncertainty "Voltage" "Voltage Error")
      (combine-cols
-      '("Resistance")
+      "Resistance"
       '("Voltage" "Current")
       #'/
       (lambda (res v1 e1 v2 e2)
