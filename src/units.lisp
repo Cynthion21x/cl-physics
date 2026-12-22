@@ -25,6 +25,10 @@
 ;; unit-atom: (base . exponent)
 ;; unit (unit-atom . unit-atom ...)
 
+(defun unit-symbol (key)
+  (or (cdr (assoc key +unit-names+))
+      (error "Unknown unit: ~S" key)))
+
 (defun unit-rank (unit)
   (let ((pos (position unit +units+)))
     (if pos

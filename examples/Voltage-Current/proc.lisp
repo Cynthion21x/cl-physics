@@ -17,4 +17,5 @@
       (lambda (res v1 e1 v2 e2)
         (* res (sqrt (+ (expt (/ e1 v1) 2)
                         (expt (/ e2 v2) 2)))))
-      #'div-unit))
+      #'div-unit)
+     (peek))

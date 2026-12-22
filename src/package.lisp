@@ -48,8 +48,9 @@
    #:div-unit              ; (unit, unit -> unit)
 
    ;; display
-   #:render-table-text     ; (table -> IO)
-   #:render-table-latex    ; (table -> IO)
+   #:render-table-text     ; (table -> string)
+   #:render-table-latex    ; (table -> string)
+   #:peek                  ; (table -> table) shows table as string
    ))
 
 (defpackage :cl-physics-user
