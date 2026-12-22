@@ -53,7 +53,7 @@
 		  (cons (parse-unit-atom (first p)) 1))))
 	  (seperate-char str #\Space)))
 
-(defun power-unit (unit pow)
+(defun ^-u (unit pow)
   (mapcar (lambda (x)
 	    (cons (car x) (* pow (cdr x))))
 	  unit))
@@ -80,8 +80,8 @@
 		     :from-end t
 		     :initial-value nil)))
 
-(defun multiply-unit (unit1 unit2)
+(defun *-u (unit1 unit2)
   (normalize-unit (append unit1 unit2)))
 
-(defun div-unit (unit1 unit2)
-  (normalize-unit (append unit1 (power-unit unit2 -1))))
+(defun /-u (unit1 unit2)
+  (normalize-unit (append unit1 (^-u unit2 -1))))

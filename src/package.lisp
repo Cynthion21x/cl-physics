@@ -43,10 +43,10 @@
    ;; units
    #:parse-unit            ; (string -> unit)
    #:normalize-unit        ; (unit -> unit)
-   #:power-unit            ; (unit, power -> unit)
-   #:multiply-unit         ; (unit, unit -> unit)
-   #:div-unit              ; (unit, unit -> unit)
-
+   #:^-u                   ; (unit, power -> unit)
+   #:*-u                   ; (unit, unit -> unit)
+   #:/-u                   ; (unit, unit -> unit)
+   
    ;; display
    #:render-table-text     ; (table -> string)
    #:render-table-latex    ; (table -> string)
