@@ -15,3 +15,18 @@
   (if (zerop number)
       0
       (floor (log (abs number) 10))))
+
+(defun sum (xs)
+  (reduce #'+ xs))
+
+(defun mean (xs)
+  (/ (sum xs)
+     (length xs)))
+
+(defun variance (xs)
+  (let ((m (mean xs)))
+    (/ (sum (mapcar (lambda (x) (expt (- x m) 2)) xs))
+       (length xs))))
+
+(defun stdev (xs)
+  (sqrt (variance xs)))

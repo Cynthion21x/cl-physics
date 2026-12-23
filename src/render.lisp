@@ -1,29 +1,57 @@
 (in-package :cl-physics)
 
 (defun peek (table)
-  (format t "~{~A~%~}" (render-table-text table))
-  table)
-	  
+  (format t "~{~A~%~}" (render-table-text table)))
+
 (defun render-table-text (table &optional latex)
   (let* ((rows (transpose table))
          (header (first rows))
-         (data (rest rows)))
-    (append (render-header-text header)
-            (loop for row in data
-                  collect (render-row-text row latex)))))
+         (data (rest rows))
+         (header-strings (render-header-text header))
+         (data-strings (render-row-text data))
+         (widths
+           (loop for col from 0 below (length header)
+                 collect
+                 (apply #'max
+                        (mapcar (lambda (row)
+                                  (length (nth col row)))
+                                (append header-strings data-strings))))))
+    (labels ((render-padded-row (row)
+               (format nil "|~{ ~A |~}"
+                       (loop for cell in row
+                             for width in widths
+                             collect (pad-cell cell width))))
+             (render-separator ()
+               (format nil "|~{ ~A |~}"
+                       (mapcar (lambda (width)
+                                 (make-string width :initial-element #\-))
+                               widths))))
+      (append
+       (mapcar #'render-padded-row header-strings)
+       (list (render-separator))
+       (mapcar #'render-padded-row data-strings)))))
+
+(defun pad-cell (string width)
+  (format nil "~vA" width string))
 
 (defun join-cells (cells)
   (format nil "|~{ ~A |~}" cells))
 
 (defun render-header-text (header)
-  (list (join-cells (mapcar #'car header))
-        (join-cells
-         (loop for (nil . unit) in header
-               collect (format nil "/ ~A" (render-unit-text unit))))))
+  (list (mapcar #'car header)
+	(loop for (nil . unit) in header
+	      collect
+	      (if (null unit)
+		  (format nil "")
+		  (format nil "/ ~A"
+			  (render-unit-text unit))))))
 
-(defun render-row-text (row latex)
-  (join-cells (loop for value in row
-                    collect (render-value value latex))))
+(defun render-row-text (data)
+  (mapcar (lambda (row)
+	    (mapcar (lambda (value)
+		      (render-value value))
+		    row))
+	  data))
 
 (defun format-to-place (x place)
   (if (minusp place)
@@ -33,12 +61,14 @@
 
 (defun render-value (value &optional latex)
   (destructuring-bind (x . err) value
-    (let* ((unc (round-to-sf err 2))
-           (place (1- (floor (+ (log (abs unc) 10) 1d-6)))))
-      (format nil
-              (if latex "$~A \\pm ~A$" "~A +/- ~A")
-              (format-to-place x place)
-              (format-to-place unc place)))))
+    (if (zerop err)
+        (format nil (if latex "$~,2F$" "~,2F") x)
+        (let* ((unc (round-to-sf err 2))
+               (place (1- (floor (+ (log (abs unc) 10) 1d-6)))))
+          (format nil
+                  (if latex "$~A \\pm ~A$" "~A +/- ~A")
+                  (format-to-place x place)
+                  (format-to-place unc place))))))
 
 (defun render-unit-text (unit &optional latex)
   (format nil
@@ -49,6 +79,7 @@
                             (format nil (if latex "~A^{~D}" "~A^~D")
                                     (unit-symbol key)
                                     power)))))
+
 (defun join-cells-latex (cells)
   (format nil "~{~A~^ & ~} \\\\" cells))
 
@@ -76,5 +107,6 @@
            "\\end{tabular}"))))
 
 (defun peek-latex (table)
-  (format t "~{~A~%~}" (render-table-latex table))
-  table)
+  (format t "~{~A~%~}" (render-table-latex table)))
+
+

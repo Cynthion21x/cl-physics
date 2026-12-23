@@ -51,8 +51,16 @@
    ;; display
    #:render-table-text     ; (table -> string)
    #:render-table-latex    ; (table -> string)
-   #:peek                  ; (table -> table) shows table as string
-   #:peek-latex            ; (table -> table) shows table as string
+   #:peek                  ; (table) shows table as string
+   #:peek-latex            ; (table) shows table as string
+   #:ask                   ; (name, function, col, table) shows result
+   #:ask-e                 ; (name, function, col, table) shows result
+
+   ;; maths
+   #:sum                   ; (list -> int)
+   #:mean                  ; (list -> int)
+   #:variance              ; (list -> int)
+   #:stdev                 ; (list -> int)
    ))
 
 (defpackage :cl-physics-user

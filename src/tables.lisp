@@ -127,3 +127,13 @@
                  (g-fun (funcall step-func start)
                         (1- count)
                         step-func)))))
+
+;;
+
+(defun ask (text fn col table)
+  (format t "~A: ~a~%" text
+	  (funcall fn (value (col-values (find-col col table))))))
+
+(defun ask-e (text fn col table)
+  (format t "~A: ~a~%" text
+	  (funcall fn (uncertainty (col-values (find-col col table))))))
