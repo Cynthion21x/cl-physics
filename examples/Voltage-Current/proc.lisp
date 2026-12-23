@@ -10,6 +10,7 @@
       <<-)
      (merge-uncertainty "Current" "Current Error")
      (merge-uncertainty "Voltage" "Voltage Error")
+     ;;(io (format t "~A" <<-) <<-)
      (combine-cols
       "Resistance"
       '("Voltage" "Current")
@@ -18,4 +19,4 @@
         (* res (sqrt (+ (expt (/ e1 v1) 2)
                         (expt (/ e2 v2) 2)))))
       #'/-u)
-     (peek))
+     (peek-latex))

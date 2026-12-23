@@ -33,3 +33,8 @@
                         ,(append form (list g)))))))
           forms
           :initial-value val))
+
+(defmacro io (process table)
+  `(progn
+     ,process
+     ,table))

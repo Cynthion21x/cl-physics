@@ -46,6 +46,8 @@ Runtime options:
 
 (defun run-script (source-text)
   (with-input-from-string (stream source-text)
+    (when (uiop:string-prefix-p "#!" source-text)
+      (read-line stream nil))
     (let ((*package* (find-package :cl-physics-user))
           (eof (gensym "EOF")))
       (loop for form = (read stream nil eof)

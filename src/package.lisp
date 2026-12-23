@@ -7,6 +7,7 @@
    ;; threading macros
    #:->>
    #:<<-
+   #:io
 
    ;; tables
    #:read-csv              ; (string -> list of rows)
@@ -51,6 +52,7 @@
    #:render-table-text     ; (table -> string)
    #:render-table-latex    ; (table -> string)
    #:peek                  ; (table -> table) shows table as string
+   #:peek-latex            ; (table -> table) shows table as string
    ))
 
 (defpackage :cl-physics-user

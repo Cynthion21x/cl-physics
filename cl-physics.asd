@@ -8,6 +8,7 @@
   :components ((:file "package")
 	       (:file "util")
 	       (:file "units")
+	       (:file "math")
 	       (:file "tables")
 	       (:file "render")
 	       (:file "main")))
