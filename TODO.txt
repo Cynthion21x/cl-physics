@@ -1,0 +1,17 @@
+System for defining graphs and plotting graphs.
+This include plotting points, and functions.
+
+Documentation and guides on how to use the software.
+
+Testing, so you can be confident the results of the software are accurate.
+
+Tools for generating functions, linear fits ect.
+
+Support for si prefixes, like kilo- and milli-, and support for higher level units. 
+
+Tools for analysis, these being more built-in functions
+and macros to make code less verbose.
+
+A way to reuse files and functions, so you can reuse the same boiler plate you would do
+to process one table, and then separate files to maybe process tables and produce graphs.
+Since that would probably be quite convenient.
