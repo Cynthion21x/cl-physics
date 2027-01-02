@@ -56,6 +56,8 @@
    #:ask                   ; (name, function, col, table) shows result
    #:ask-e                 ; (name, function, col, table) shows result
 
+   #:plot                  ; (graph, table -> string)
+
    ;; maths
    #:sum                   ; (list -> int)
    #:mean                  ; (list -> int)

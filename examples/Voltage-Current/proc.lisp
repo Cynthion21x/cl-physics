@@ -25,6 +25,7 @@
 	#'/-u)
        
        (insert-col
+	
 	`("Resistance Uncert" . ,nil)
 	(uncertainty-filler-c
 	 (mapcar (lambda (x y) (* (/ x y) 100))
@@ -32,9 +33,29 @@
 		 (value (col-values (find-col "Resistance" <<-)))))
 	<<-)
 
-       (io (peek <<-) <<-)
+       ;;(io (peek <<-) <<-)
        
        ))
 
-(ask "Standard Deviation" #'stdev "Resistance Uncert" *table*)
-(ask "Mean" #'mean "Resistance Uncert" *table*)
+;;(ask "Standard Deviation" #'stdev "Resistance Uncert" *table*)
+;;(ask "Mean" #'mean "Resistance Uncert" *table*)
+
+(defparameter *mean-r*
+  (mean (value (col-values (find-col "Resistance" *table*)))))
+
+(defun model-current (voltage)
+  (/ voltage *mean-r*))
+
+(defparameter *graph*
+  '(:column
+    (2 (:plot (:grid)
+              (:axis "Voltage" "Current")
+              (:function model-current :from 0.0 :to 5.5)
+              (:scatter "Voltage" "Current")
+              (:label "Current against voltage")))
+    (1 (:plot (:grid)
+              (:axis "Voltage" "Resistance")
+              (:scatter "Voltage" "Resistance")
+              (:label "Resistance of each reading")))))
+
+(format t "~a" (plot *graph* *table* 800 800))

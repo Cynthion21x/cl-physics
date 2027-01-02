@@ -11,12 +11,5 @@
 	       (:file "math")
 	       (:file "tables")
 	       (:file "render")
+	       (:file "graphs")
 	       (:file "main")))
-
-(asdf:defsystem
- "cl-physics-test"
- :description "Unit tests"
- :depends-on ("cl-physics")
- :serial t
- :pathname "t/"
- :components((:file "main")))
